@@ -1,0 +1,51 @@
+# Empathetic AI Configuration
+llm:
+  emotion_model: "j-hartmann/emotion-english-distilroberta-base"
+  response_model: "gpt2"
+  temperature: 0.7
+  max_tokens: 150
+
+emotions:
+  categories: 28
+  labels:
+    - admiration
+    - amusement
+    - approval
+    - caring
+    - confusion
+    - curiosity
+    - desire
+    - disappointment
+    - disapproval
+    - disgust
+    - embarrassment
+    - excitement
+    - fear
+    - gratitude
+    - grief
+    - joy
+    - love
+    - nervousness
+    - optimism
+    - pride
+    - realization
+    - relief
+    - remorse
+    - sadness
+    - surprise
+    - neutral
+    - anger
+    - annoyance
+
+training:
+  dataset: "go_emotions"
+  epochs: 5
+  batch_size: 16
+  learning_rate: 2e-5
+  max_length: 512
+
+response_generation:
+  tone: "supportive"
+  max_length: 200
+  include_suggestions: true
+  suggestion_count: 3
